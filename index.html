@@ -154,12 +154,13 @@ function drawCard(n,animate){
   ov.innerHTML='<div class="stage"><div class="flip'+(animate?'':' turned')+'" id="flip"><div class="face front" aria-hidden="true"><span class="num">'+n+'</span></div>'+
    '<div class="face back"><button class="x" id="cls" aria-label="Chiudi">×</button><div class="bhead"><span>GIORNO '+n+'</span><span>'+ddmm(n)+'</span></div>'+
    '<h2>'+(n===25?'L’ultima sorpresa':'La sorpresa di oggi')+'</h2><p class="lbl">Il tuo indizio</p><p class="clue">“'+esc(day.clue||'Indizio non ancora scritto. Prenditela con chi ha fatto il calendario.')+'”</p>'+
-   (img?'<img class="photo" alt="Foto del regalo del giorno '+n+'" src="'+img+'">':'')+
+   (img?'<img class="photo" alt="Foto del regalo del giorno '+n+'" src="'+img+'">':(n<25?'<img class="photo meme" alt="Meme del giorno '+n+'" src="memes/'+String(n).padStart(2,'0')+'.jpg">':''))+
    (sosOn&&day.sos?'<div class="sos"><strong>SOS:</strong> '+esc(day.sos)+'</div>':'')+
    (done?'<p class="done-note">Regalo ritirato. Bravo, ce l’hai fatta.</p>':'')+
    '<div class="acts">'+(!sosOn&&day.sos&&!done?'<button class="btn ghost" id="sos">Non ho capito (SOS)</button>':'')+
    (done?'<button class="btn ghost" id="undo">Segna come non ritirato</button>':'<button class="btn wine" id="got">Regalo ritirato</button>')+'</div></div></div></div>';
   ov.classList.add('on');document.body.style.overflow='hidden';
+  ov.querySelectorAll('img.meme').forEach(i=>i.addEventListener('error',()=>i.remove()));
   if(animate)requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('flip').classList.add('turned')));
   setTimeout(()=>{const c=document.getElementById('cls');c&&c.focus()},animate?700:30);
 }
