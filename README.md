@@ -8,7 +8,7 @@ Calendario dell'Avvento interattivo: 25 caselle, 25 indizi, zero dignità.
 - Area riservata (link in fondo alla pagina) per indizi, foto e impostazioni.
 
 ## Pubblicazione
-Settings → Pages → Deploy from a branch → `main` / root. Il sito sarà su `https://<utente>.github.io/calendario-avvento/`.
+Settings → Pages → Deploy from a branch → `main` / root. Il sito sarà su `https://fane9934.github.io/Calendarioavvento2026/`.
 
 ## Meme
 Metti le immagini in `memes/` con il numero del giorno (`01.jpg` … `24.jpg`): vengono caricate nell'app come foto del giorno.
